@@ -454,7 +454,7 @@ class ChallengeGenerator:
                 canary_tripped = True
                 trip_reason = "boundary_flip_miss"
         elif spec.canary_kind == CanaryKind.HOLLOW_VERIFIER and not correct:
-            if ans.get("is_valid") is True:
+            if isinstance(ans, dict) and ans.get("is_valid") is True:
                 canary_tripped = True
                 trip_reason = "hollow_rubber_stamp_true"
             else:

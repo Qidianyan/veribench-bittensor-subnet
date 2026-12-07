@@ -76,6 +76,25 @@ def test_hollow_verifier_canary_traps_spammer_rubber_stamp() -> None:
     assert caught_hollow is True
     assert caught_timeout is True
 
+    # Malformed untrusted wire JSON (non-dict answer) must never crash verify_response
+    hollow_spec = next(
+        s
+        for s in gen.generate_epoch_batch(
+            epoch=1, block_number=5360, block_hash="0x0001", validator_hotkey="5Val", miner_uids=[8], tasks_per_miner=6
+        )
+        if s.canary_kind == CanaryKind.HOLLOW_VERIFIER
+    )
+    malformed = hollow_spec.synapse.attach_response(
+        miner_hotkey="5HmMalformed",
+        answer="not-a-dict",  # type: ignore[arg-type]
+        proof_trace="0" * 64,
+        latency_ms=12.0,
+    )
+    vr_bad = gen.verify_response(hollow_spec, malformed)
+    assert vr_bad.correct is False
+    assert vr_bad.canary_tripped is True
+    assert vr_bad.trip_reason == "hollow_verifier_miss"
+
 
 def test_foreign_salt_echo_proves_and_slashes_entire_colluding_cabal() -> None:
     gen = ChallengeGenerator(validator_secret="sec-cabal", netuid=42)

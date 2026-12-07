@@ -11,7 +11,7 @@ Implements the official Bittensor Subtensor consensus pipeline:
      `|W_ij - C_j|`: early honest validators bond faster to emerging consensus,
      while lagging weight-copiers incur slow bond gain and vtrust clipping.
    - `B_ij(t) = (1 - alpha_ij) * dB_ij + alpha_ij * B_ij(t-1)` (column-normalized).
-6. Validator Dividends (`D_i = Normalize(vtrust_i * sum_j B_ij(t) * I_j)`).
+6. Validator Dividends (`D_i = Normalize((vtrust_i ** 2) * sum_j B_ij(t) * I_j)`).
 7. Dynamic TAO (dTAO) Emission Split:
    - Subnet Owner: 18%
    - Miners: 41% * I_j
