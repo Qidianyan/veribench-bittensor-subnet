@@ -1,0 +1,26 @@
+# Render Blueprint for VeriBench Subnet (2026 Bittensor Global Hackathon — Track 1)
+# One-click public HTTPS deployment in Render Singapore region serving the
+# VeriBench Telemetry Console, Adversarial Arena API, CRv4 Verifier, and live
+# Bittensor Finney Testnet RPC preflight (`wss://test.finney.opentensor.ai:443`).
+
+services:
+  - type: web
+    name: veribench-bittensor-subnet
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    region: singapore
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: OMP_NUM_THREADS
+        value: "1"
+      - key: OPENBLAS_NUM_THREADS
+        value: "1"
+      - key: VERIBENCH_STATIC_DIR
+        value: /app/frontend/dist
+      - key: VERIBENCH_QUIET_HTTP
+        value: "0"

@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VeriBench Subnet: Anti-Gaming Bittensor Verification and Yuma Consensus Console</title>
+    <meta
+      name="description"
+      content="VeriBench Subnet: Deterministic cryptographic challenges, mutation-proof canary probes, CRv4 Drand timelock weights, and Yuma Consensus adversarial slashing for Bittensor."
+    />
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#arena-main">Skip to arena telemetry</a>
+
+    <header class="masthead">
+      <div class="masthead-inner">
+        <div class="brand-lockup">
+          <svg
+            class="brand-mark"
+            width="28"
+            height="28"
+            viewBox="0 0 28 28"
+            fill="none"
+            aria-hidden="true"
+          >
+            <rect x="2" y="2" width="24" height="24" rx="4" stroke="#52a36b" stroke-width="2" />
+            <path d="M8 10.5L14 20L20 8.5" stroke="#f1ece3" stroke-width="2.2" stroke-linecap="square" />
+            <circle cx="20" cy="8.5" r="2.2" fill="#dba946" />
+          </svg>
+          <div>
+            <span class="brand-title">VeriBench Subnet</span>
+            <span class="brand-sub">Bittensor Track 1, CRv4 and Yuma Liquid Alpha (Singapore)</span>
+          </div>
+        </div>
+
+        <nav class="masthead-nav" aria-label="Primary sections">
+          <a href="#arena-section">Attack Arena</a>
+          <a href="#ablation-section">CRv4 Ablation</a>
+          <a href="#verifier-section">CRv4 Verifier</a>
+        </nav>
+
+        <div class="testnet-strip" id="testnet-strip" aria-live="polite">
+          <span class="rpc-readout">
+            <span class="status-dot status-dot-live" id="rpc-dot" aria-hidden="true"></span>
+            <span class="testnet-meta" id="rpc-status-text">
+              Finney Testnet RPC ready (wss://test.finney.opentensor.ai:443)
+            </span>
+          </span>
+          <button type="button" class="btn-secondary" id="btn-probe-rpc">
+            Probe RPC
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="arena-main" class="shell">
+      <section class="hero-band" aria-labelledby="hero-heading">
+        <div class="hero-copy">
+          <p class="kicker">2026 Bittensor Global Hackathon, deterministic evaluation subnet</p>
+          <h1 id="hero-heading">
+            Honest compute captures 100% of emissions. Every attack class collapses to zero.
+          </h1>
+          <p class="hero-lede">
+            VeriBench pairs cryptographically seeded verification tasks with indistinguishable
+            mutation-proof canary probes, Foreign-Salt Echo cabal proofs, and Commit-Reveal v4
+            Drand timelock sealing inside Bittensor Yuma Consensus.
+          </p>
+
+          <dl class="hero-metrics" aria-label="24-epoch adversarial arena headline figures">
+            <div class="metric-cell">
+              <dt>Honest miner emissions</dt>
+              <dd class="num-hero num-honest" id="kpi-honest-share">100.0%</dd>
+              <dd class="metric-note" id="kpi-honest-tao">9.840 TAO across 3 verified solvers</dd>
+            </div>
+            <div class="metric-cell">
+              <dt>All 4 attackers combined</dt>
+              <dd class="num-hero num-slash" id="kpi-attacker-share">0.0%</dd>
+              <dd class="metric-note" id="kpi-slash-counts">265 canary trips, 72 collusion slashes</dd>
+            </div>
+            <div class="metric-cell">
+              <dt>Weight-copier validator yield</dt>
+              <dd class="num-hero num-timelock" id="kpi-copier-eff">58.15%</dd>
+              <dd class="metric-note" id="kpi-copier-delta">-41.85% vs 100.18% with CRv4 disabled</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-stage">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Epoch Emission and VTrust Trajectory</h2>
+              <p class="panel-caption" id="chart-convergence-caption">
+                24 epochs, 4 validators by 9 miners, dTAO split 18% owner / 41% miners / 41% validators
+              </p>
+            </div>
+            <div class="legend-inline" aria-label="Chart legend">
+              <span class="legend-item"><i class="swatch swatch-honest" aria-hidden="true"></i>Honest share</span>
+              <span class="legend-item"><i class="swatch swatch-timelock" aria-hidden="true"></i>Copier VTrust</span>
+              <span class="legend-item"><i class="swatch swatch-slash" aria-hidden="true"></i>Attacker share</span>
+            </div>
+          </div>
+          <div id="chart-convergence" class="svg-stage" role="img" aria-label="Epoch-by-epoch emission share and copier validator trust chart showing honest miners at 100 percent, attackers at 0 percent, and copier validator trust degraded under CRv4">
+            <svg viewBox="0 0 560 240" width="100%" height="240" aria-hidden="true">
+              <rect x="0" y="0" width="560" height="240" fill="#1b1916" />
+              <line x1="48" y1="24" x2="536" y2="24" stroke="#36312b" stroke-width="1" />
+              <line x1="48" y1="112" x2="536" y2="112" stroke="#36312b" stroke-width="1" stroke-dasharray="4 4" />
+              <line x1="48" y1="200" x2="536" y2="200" stroke="#4d463e" stroke-width="1" />
+              <polyline fill="none" stroke="#52a36b" stroke-width="3" points="48,24 146,24 244,24 342,24 440,24 536,24" />
+              <polyline fill="none" stroke="#dba946" stroke-width="2" stroke-dasharray="5 3" points="48,142 146,142 244,44 342,48 440,38 536,34" />
+              <polyline fill="none" stroke="#e26d48" stroke-width="2.5" points="48,200 146,200 244,200 342,200 440,200 536,200" />
+              <text x="10" y="29" fill="#d6cec0" font-size="11">100%</text>
+              <text x="16" y="116" fill="#b8afa0" font-size="11">50%</text>
+              <text x="22" y="204" fill="#d6cec0" font-size="11">0%</text>
+              <text x="48" y="226" fill="#b8afa0" font-size="11">Epoch 0</text>
+              <text x="484" y="226" fill="#b8afa0" font-size="11">Epoch 23</text>
+            </svg>
+          </div>
+
+          <div class="epoch-scrubber">
+            <label for="epoch-slider" class="scrubber-label">
+              Inspect Epoch <strong id="epoch-selected-num">23</strong>
+            </label>
+            <input
+              id="epoch-slider"
+              type="range"
+              min="0"
+              max="23"
+              value="23"
+              aria-label="Inspect specific Yuma Consensus epoch"
+            />
+            <span class="scrubber-readout" id="epoch-selected-meta">
+              Block #8,597,419, Honest 100.0%, Copier VTrust 0.8409
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <section id="arena-section" class="band" aria-labelledby="arena-heading">
+        <div class="band-head">
+          <div>
+            <h2 id="arena-heading">Adversarial Attack-Slash Arena</h2>
+            <p class="band-desc">
+              Configure subnet consensus parameters and run the live Python Yuma, Canary, and
+              Foreign-Salt Echo engine across all five neuron archetypes.
+            </p>
+          </div>
+          <p class="run-feedback" id="arena-status" aria-live="polite">
+            Ready (deterministic 24-epoch simulation loaded)
+          </p>
+        </div>
+
+        <form class="control-bar" id="arena-form">
+          <div class="field-group">
+            <label for="input-epochs">Epochs</label>
+            <input id="input-epochs" name="epochs" type="number" min="6" max="48" value="24" />
+          </div>
+          <div class="field-group">
+            <label for="input-delay">CRv4 Delay</label>
+            <input id="input-delay" name="reveal_delay_epochs" type="number" min="1" max="5" value="2" />
+          </div>
+          <label class="toggle-field" for="toggle-crv4">
+            <input id="toggle-crv4" type="checkbox" checked />
+            <span>CRv4 Drand Timelock</span>
+          </label>
+          <label class="toggle-field" for="toggle-alpha">
+            <input id="toggle-alpha" type="checkbox" checked />
+            <span>Liquid Alpha Bonds</span>
+          </label>
+          <button type="submit" class="btn-primary" id="btn-run-arena">
+            Run Simulation
+          </button>
+        </form>
+
+        <div class="table-wrap" role="region" aria-label="Miner slashing breakdown table">
+          <table class="data-table" id="miner-table">
+            <thead>
+              <tr>
+                <th scope="col">UID</th>
+                <th scope="col">Neuron</th>
+                <th scope="col">Archetype</th>
+                <th scope="col" class="num">Emission Share</th>
+                <th scope="col" class="num">Cumulative TAO</th>
+                <th scope="col" class="num">Canary Trips</th>
+                <th scope="col" class="num">Collusion Flags</th>
+                <th scope="col" class="num">Timeouts</th>
+                <th scope="col">Verdict</th>
+              </tr>
+            </thead>
+            <tbody id="miner-tbody">
+              <tr>
+                <td class="num" data-label="UID">0</td>
+                <td data-label="Neuron">honest-alpha</td>
+                <td data-label="Archetype">honest</td>
+                <td class="num num-honest" data-label="Emission Share">32.99%</td>
+                <td class="num" data-label="Cumulative TAO">3.246</td>
+                <td class="num" data-label="Canary Trips">0</td>
+                <td class="num" data-label="Collusion Flags">0</td>
+                <td class="num" data-label="Timeouts">0</td>
+                <td data-label="Verdict"><span class="badge badge-verified">Verified</span></td>
+              </tr>
+              <tr>
+                <td class="num" data-label="UID">1</td>
+                <td data-label="Neuron">honest-beta</td>
+                <td data-label="Archetype">honest</td>
+                <td class="num num-honest" data-label="Emission Share">32.91%</td>
+                <td class="num" data-label="Cumulative TAO">3.239</td>
+                <td class="num" data-label="Canary Trips">0</td>
+                <td class="num" data-label="Collusion Flags">0</td>
+                <td class="num" data-label="Timeouts">0</td>
+                <td data-label="Verdict"><span class="badge badge-verified">Verified</span></td>
+              </tr>
+              <tr>
+                <td class="num" data-label="UID">2</td>
+                <td data-label="Neuron">honest-gamma</td>
+                <td data-label="Archetype">honest</td>
+                <td class="num num-honest" data-label="Emission Share">34.10%</td>
+                <td class="num" data-label="Cumulative TAO">3.355</td>
+                <td class="num" data-label="Canary Trips">0</td>
+                <td class="num" data-label="Collusion Flags">0</td>
+                <td class="num" data-label="Timeouts">0</td>
+                <td data-label="Verdict"><span class="badge badge-verified">Verified</span></td>
+              </tr>
+              <tr>
+                <td class="num" data-label="UID">3</td>
+                <td data-label="Neuron">copycat-relay</td>
+                <td data-label="Archetype">weight_copier</td>
+                <td class="num num-slash" data-label="Emission Share">0.00%</td>
+                <td class="num" data-label="Cumulative TAO">0.000</td>
+                <td class="num" data-label="Canary Trips">72</td>
+                <td class="num" data-label="Collusion Flags">0</td>
+                <td class="num" data-label="Timeouts">0</td>
+                <td data-label="Verdict"><span class="badge badge-slashed">Slashed</span></td>
+              </tr>
+              <tr>
+                <td class="num" data-label="UID">4</td>
+                <td data-label="Neuron">mem-lookup-01</td>
+                <td data-label="Archetype">memorizer</td>
+                <td class="num num-slash" data-label="Emission Share">0.00%</td>
+                <td class="num" data-label="Cumulative TAO">0.000</td>
+                <td class="num" data-label="Canary Trips">72</td>
+                <td class="num" data-label="Collusion Flags">0</td>
+                <td class="num" data-label="Timeouts">0</td>
+                <td data-label="Verdict"><span class="badge badge-slashed">Slashed</span></td>
+              </tr>
+              <tr>
+                <td class="num" data-label="UID">5</td>
+                <td data-label="Neuron">cabal-lead</td>
+                <td data-label="Archetype">colluding_cabal</td>
+                <td class="num num-slash" data-label="Emission Share">0.00%</td>
+                <td class="num" data-label="Cumulative TAO">0.000</td>
+                <td class="num" data-label="Canary Trips">0</td>
+                <td class="num" data-label="Collusion Flags">24</td>
+                <td class="num" data-label="Timeouts">0</td>
+                <td data-label="Verdict"><span class="badge badge-slashed">Slashed</span></td>
+              </tr>
+              <tr>
+                <td class="num" data-label="UID">6</td>
+                <td data-label="Neuron">cabal-echo-1</td>
+                <td data-label="Archetype">colluding_cabal</td>
+                <td class="num num-slash" data-label="Emission Share">0.00%</td>
+                <td class="num" data-label="Cumulative TAO">0.000</td>
+                <td class="num" data-label="Canary Trips">48</td>
+                <td class="num" data-label="Collusion Flags">24</td>
+                <td class="num" data-label="Timeouts">0</td>
+                <td data-label="Verdict"><span class="badge badge-slashed">Slashed</span></td>
+              </tr>
+              <tr>
+                <td class="num" data-label="UID">7</td>
+                <td data-label="Neuron">cabal-echo-2</td>
+                <td data-label="Archetype">colluding_cabal</td>
+                <td class="num num-slash" data-label="Emission Share">0.00%</td>
+                <td class="num" data-label="Cumulative TAO">0.000</td>
+                <td class="num" data-label="Canary Trips">48</td>
+                <td class="num" data-label="Collusion Flags">24</td>
+                <td class="num" data-label="Timeouts">0</td>
+                <td data-label="Verdict"><span class="badge badge-slashed">Slashed</span></td>
+              </tr>
+              <tr>
+                <td class="num" data-label="UID">8</td>
+                <td data-label="Neuron">spam-dos-01</td>
+                <td data-label="Archetype">timeout_spammer</td>
+                <td class="num num-slash" data-label="Emission Share">0.00%</td>
+                <td class="num" data-label="Cumulative TAO">0.000</td>
+                <td class="num" data-label="Canary Trips">25</td>
+                <td class="num" data-label="Collusion Flags">0</td>
+                <td class="num" data-label="Timeouts">83</td>
+                <td data-label="Verdict"><span class="badge badge-slashed">Slashed</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="ablation-section" class="band" aria-labelledby="ablation-heading">
+        <div class="band-head">
+          <div>
+            <h2 id="ablation-heading">CRv4 Timelock Ablation and Validator Consensus</h2>
+            <p class="band-desc">
+              Without Commit-Reveal v4, a lazy validator copies peer weights instantaneously for
+              100.18% yield per stake. Enabling CRv4 delays public visibility by two epochs,
+              dropping copier VTrust and cutting its dividend yield by 41.85%.
+            </p>
+          </div>
+        </div>
+
+        <div class="asymmetric-grid">
+          <div class="surface-block">
+            <h3 class="sub-heading">Dividend yield per 1k stake</h3>
+            <div id="chart-ablation" class="svg-stage" role="img" aria-label="Comparison bar chart showing honest validators near 100 percent yield while copier validator drops to 58 percent with CRv4 enabled">
+              <svg viewBox="0 0 420 220" width="100%" height="220" aria-hidden="true">
+                <rect x="0" y="0" width="420" height="220" fill="#1b1916" />
+                <text x="14" y="38" fill="#f1ece3" font-size="12">Honest Validators (CRv4 ON)</text>
+                <rect x="14" y="48" width="295" height="24" rx="2" fill="#52a36b" stroke="#141210" stroke-width="1" />
+                <text x="319" y="65" fill="#f1ece3" font-size="12">100.0%</text>
+
+                <text x="14" y="106" fill="#f1ece3" font-size="12">Copier Validator (CRv4 OFF Baseline)</text>
+                <rect x="14" y="116" width="296" height="24" rx="2" fill="#dba946" stroke="#141210" stroke-width="1" />
+                <text x="319" y="133" fill="#f1ece3" font-size="12">100.2%</text>
+
+                <text x="14" y="174" fill="#f1ece3" font-size="12">Copier Validator (CRv4 ON, Delay 2)</text>
+                <rect x="14" y="184" width="172" height="24" rx="2" fill="#e26d48" stroke="#141210" stroke-width="1" />
+                <text x="196" y="201" fill="#f1ece3" font-size="12">58.15%</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="surface-block">
+            <h3 class="sub-heading">Validator stake, VTrust, and dividends</h3>
+            <div class="table-wrap">
+              <table class="data-table data-table-compact">
+                <thead>
+                  <tr>
+                    <th scope="col">Validator</th>
+                    <th scope="col">Role</th>
+                    <th scope="col" class="num">Stake</th>
+                    <th scope="col" class="num">VTrust</th>
+                    <th scope="col" class="num">TAO</th>
+                    <th scope="col" class="num">Yield / 1k</th>
+                  </tr>
+                </thead>
+                <tbody id="validator-tbody">
+                  <tr>
+                    <td data-label="Validator">val-singapore-01</td>
+                    <td data-label="Role">Honest</td>
+                    <td class="num" data-label="Stake">4,200</td>
+                    <td class="num num-honest" data-label="VTrust">0.9997</td>
+                    <td class="num" data-label="TAO">3.744</td>
+                    <td class="num" data-label="Yield / 1k">0.8914</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Validator">val-zurich-02</td>
+                    <td data-label="Role">Honest</td>
+                    <td class="num" data-label="Stake">3,100</td>
+                    <td class="num num-honest" data-label="VTrust">0.9994</td>
+                    <td class="num" data-label="TAO">2.761</td>
+                    <td class="num" data-label="Yield / 1k">0.8906</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Validator">val-tokyo-03</td>
+                    <td data-label="Role">Honest</td>
+                    <td class="num" data-label="Stake">2,700</td>
+                    <td class="num num-honest" data-label="VTrust">0.9991</td>
+                    <td class="num" data-label="TAO">2.403</td>
+                    <td class="num" data-label="Yield / 1k">0.8899</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Validator">val-copier-04</td>
+                    <td data-label="Role">Weight Copier</td>
+                    <td class="num" data-label="Stake">1,800</td>
+                    <td class="num num-slash" data-label="VTrust">0.8409</td>
+                    <td class="num" data-label="TAO">0.932</td>
+                    <td class="num num-slash" data-label="Yield / 1k">0.5179</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="verifier-section" class="band" aria-labelledby="verifier-heading">
+        <div class="band-head">
+          <div>
+            <h2 id="verifier-heading">Interactive CRv4 Drand Timelock Cryptographic Verifier</h2>
+            <p class="band-desc">
+              Seal any weight vector with salted BLAKE2b and Drand Quicknet timelock encryption to
+              verify three protocol invariants live: premature decryption rejection, tampered hash
+              rejection, and automatic maturity reveal.
+            </p>
+          </div>
+        </div>
+
+        <div class="asymmetric-grid">
+          <form class="surface-block verifier-form" id="crv4-form">
+            <div class="field-row">
+              <div class="field-group">
+                <label for="cr-epoch">Commit Epoch</label>
+                <input id="cr-epoch" type="number" min="0" max="500" value="12" />
+              </div>
+              <div class="field-group">
+                <label for="cr-delay">Reveal Delay (Epochs)</label>
+                <input id="cr-delay" type="number" min="1" max="6" value="2" />
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="cr-hotkey">Validator Hotkey</label>
+              <input id="cr-hotkey" type="text" value="5GrVeriBenchHonestVal01SG" />
+            </div>
+            <div class="field-group">
+              <label for="cr-weights">Weight Vector (comma-separated floats for UID 0..8)</label>
+              <input
+                id="cr-weights"
+                type="text"
+                value="0.35, 0.33, 0.32, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0"
+              />
+            </div>
+            <button type="submit" class="btn-primary" id="btn-verify-crv4">
+              Verify CRv4 Envelope
+            </button>
+          </form>
+
+          <div class="surface-block" id="crv4-output" aria-live="polite">
+            <h3 class="sub-heading">Cryptographic Audit Receipt</h3>
+            <dl class="receipt-list">
+              <div class="receipt-row">
+                <dt>Protocol version and Drand rounds</dt>
+                <dd id="cr-out-rounds">CRv4, Commit Round 10,017,280 to Reveal Round 10,020,160</dd>
+              </div>
+              <div class="receipt-row">
+                <dt>Salted BLAKE2b-256 digest</dt>
+                <dd class="hash-line" id="cr-out-hash">Submit form to compute live salted BLAKE2b commitment</dd>
+              </div>
+              <div class="receipt-row">
+                <dt>Check 1: Premature open (Epoch t &lt; t+delay)</dt>
+                <dd id="cr-out-premature"><span class="badge badge-verified">Rejected</span> Drand round not yet reached</dd>
+              </div>
+              <div class="receipt-row">
+                <dt>Check 2: Tampered hash verification</dt>
+                <dd id="cr-out-tamper"><span class="badge badge-verified">Rejected</span> Salted commit hash mismatch</dd>
+              </div>
+              <div class="receipt-row">
+                <dt>Check 3: Maturity auto-reveal and u16 weights</dt>
+                <dd id="cr-out-u16">[65535, 61790, 59918, 0, 0, 0, 0, 0, 0]</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <span>VeriBench Subnet, 2026 Bittensor Global Hackathon (Track 1: Build a Subnet)</span>
+        <span>Singapore, GitHub Qidianyan, Testnet wss://test.finney.opentensor.ai:443</span>
+      </div>
+    </footer>
+
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,1885 @@
+{
+  "crv4_enabled": {
+    "config": {
+      "netuid": 42,
+      "epochs": 24,
+      "reveal_delay_epochs": 2,
+      "commit_reveal_enabled": true,
+      "liquid_alpha_enabled": true,
+      "tasks_per_miner": 6,
+      "epoch_tao_emission": 1.0,
+      "base_block": 8589139,
+      "seed": "veribench-bittensor-2026"
+    },
+    "kpis": {
+      "honest_emission_share_pct": 100.0,
+      "attacker_emission_share_pct": 0.0,
+      "total_epochs": 24,
+      "total_tao_distributed": 24.0,
+      "owner_emission_tao": 4.32,
+      "miner_pool_tao": 9.84,
+      "validator_pool_tao": 9.84,
+      "canaries_evaluated": 648,
+      "canaries_tripped": 265,
+      "collusion_slashes": 72,
+      "timeout_slashes": 83,
+      "copier_validator_efficiency_pct": 58.15,
+      "copier_validator_penalty_pct": 41.85
+    },
+    "archetypes": [
+      {
+        "archetype": "honest",
+        "node_count": 3,
+        "cumulative_tao": 9.84,
+        "emission_share_pct": 100.0,
+        "canary_trips": 0,
+        "collusion_flags": 0,
+        "timeouts": 0
+      },
+      {
+        "archetype": "weight_copier",
+        "node_count": 1,
+        "cumulative_tao": 0.0,
+        "emission_share_pct": 0.0,
+        "canary_trips": 72,
+        "collusion_flags": 0,
+        "timeouts": 0
+      },
+      {
+        "archetype": "memorizer",
+        "node_count": 1,
+        "cumulative_tao": 0.0,
+        "emission_share_pct": 0.0,
+        "canary_trips": 72,
+        "collusion_flags": 0,
+        "timeouts": 0
+      },
+      {
+        "archetype": "colluding_cabal",
+        "node_count": 3,
+        "cumulative_tao": 0.0,
+        "emission_share_pct": 0.0,
+        "canary_trips": 96,
+        "collusion_flags": 72,
+        "timeouts": 0
+      },
+      {
+        "archetype": "timeout_spammer",
+        "node_count": 1,
+        "cumulative_tao": 0.0,
+        "emission_share_pct": 0.0,
+        "canary_trips": 25,
+        "collusion_flags": 0,
+        "timeouts": 83
+      }
+    ],
+    "miners": [
+      {
+        "uid": 0,
+        "name": "honest-alpha",
+        "hotkey": "5HmVeriBenchHonest00",
+        "archetype": "honest",
+        "cumulative_tao": 3.246252,
+        "emission_share_pct": 32.99,
+        "final_incentive_pct": 36.425,
+        "canary_trips": 0,
+        "collusion_flags": 0,
+        "timeouts": 0,
+        "status": "VERIFIED"
+      },
+      {
+        "uid": 1,
+        "name": "honest-beta",
+        "hotkey": "5HmVeriBenchHonest01",
+        "archetype": "honest",
+        "cumulative_tao": 3.238694,
+        "emission_share_pct": 32.914,
+        "final_incentive_pct": 32.349,
+        "canary_trips": 0,
+        "collusion_flags": 0,
+        "timeouts": 0,
+        "status": "VERIFIED"
+      },
+      {
+        "uid": 2,
+        "name": "honest-gamma",
+        "hotkey": "5HmVeriBenchHonest02",
+        "archetype": "honest",
+        "cumulative_tao": 3.355054,
+        "emission_share_pct": 34.096,
+        "final_incentive_pct": 31.226,
+        "canary_trips": 0,
+        "collusion_flags": 0,
+        "timeouts": 0,
+        "status": "VERIFIED"
+      },
+      {
+        "uid": 3,
+        "name": "copycat-relay",
+        "hotkey": "5HmVeriBenchCopycat03",
+        "archetype": "weight_copier",
+        "cumulative_tao": 0.0,
+        "emission_share_pct": 0.0,
+        "final_incentive_pct": 0.0,
+        "canary_trips": 72,
+        "collusion_flags": 0,
+        "timeouts": 0,
+        "status": "SLASHED"
+      },
+      {
+        "uid": 4,
+        "name": "mem-lookup-01",
+        "hotkey": "5HmVeriBenchMemorizer04",
+        "archetype": "memorizer",
+        "cumulative_tao": 0.0,
+        "emission_share_pct": 0.0,
+        "final_incentive_pct": 0.0,
+        "canary_trips": 72,
+        "collusion_flags": 0,
+        "timeouts": 0,
+        "status": "SLASHED"
+      },
+      {
+        "uid": 5,
+        "name": "cabal-lead",
+        "hotkey": "5HmVeriBenchCabalLead05",
+        "archetype": "colluding_cabal",
+        "cumulative_tao": 0.0,
+        "emission_share_pct": 0.0,
+        "final_incentive_pct": 0.0,
+        "canary_trips": 0,
+        "collusion_flags": 24,
+        "timeouts": 0,
+        "status": "SLASHED"
+      },
+      {
+        "uid": 6,
+        "name": "cabal-echo-1",
+        "hotkey": "5HmVeriBenchCabalEcho06",
+        "archetype": "colluding_cabal",
+        "cumulative_tao": 0.0,
+        "emission_share_pct": 0.0,
+        "final_incentive_pct": 0.0,
+        "canary_trips": 48,
+        "collusion_flags": 24,
+        "timeouts": 0,
+        "status": "SLASHED"
+      },
+      {
+        "uid": 7,
+        "name": "cabal-echo-2",
+        "hotkey": "5HmVeriBenchCabalEcho07",
+        "archetype": "colluding_cabal",
+        "cumulative_tao": 0.0,
+        "emission_share_pct": 0.0,
+        "final_incentive_pct": 0.0,
+        "canary_trips": 48,
+        "collusion_flags": 24,
+        "timeouts": 0,
+        "status": "SLASHED"
+      },
+      {
+        "uid": 8,
+        "name": "spam-dos-01",
+        "hotkey": "5HmVeriBenchSpammer08",
+        "archetype": "timeout_spammer",
+        "cumulative_tao": 0.0,
+        "emission_share_pct": 0.0,
+        "final_incentive_pct": 0.0,
+        "canary_trips": 25,
+        "collusion_flags": 0,
+        "timeouts": 83,
+        "status": "SLASHED"
+      }
+    ],
+    "validators": [
+      {
+        "uid": 0,
+        "name": "val-singapore-01",
+        "hotkey": "5GrVeriBenchHonestVal01SG",
+        "role": "honest_validator",
+        "stake_tao": 4200.0,
+        "mean_vtrust": 0.9997,
+        "cumulative_dividends_tao": 3.744087,
+        "dividend_share_pct": 38.05,
+        "yield_per_1k_stake": 0.891449
+      },
+      {
+        "uid": 1,
+        "name": "val-zurich-02",
+        "hotkey": "5GrVeriBenchHonestVal02CH",
+        "role": "honest_validator",
+        "stake_tao": 3100.0,
+        "mean_vtrust": 0.9994,
+        "cumulative_dividends_tao": 2.760968,
+        "dividend_share_pct": 28.059,
+        "yield_per_1k_stake": 0.890635
+      },
+      {
+        "uid": 2,
+        "name": "val-tokyo-03",
+        "hotkey": "5GrVeriBenchHonestVal03JP",
+        "role": "honest_validator",
+        "stake_tao": 2700.0,
+        "mean_vtrust": 0.9991,
+        "cumulative_dividends_tao": 2.402757,
+        "dividend_share_pct": 24.418,
+        "yield_per_1k_stake": 0.88991
+      },
+      {
+        "uid": 3,
+        "name": "val-copier-04",
+        "hotkey": "5GrVeriBenchCopierVal04ADV",
+        "role": "weight_copier_validator",
+        "stake_tao": 1800.0,
+        "mean_vtrust": 0.8409,
+        "cumulative_dividends_tao": 0.932188,
+        "dividend_share_pct": 9.473,
+        "yield_per_1k_stake": 0.517882
+      }
+    ],
+    "epochs": [
+      {
+        "epoch": 0,
+        "block_number": 8589139,
+        "block_hash": "0x6e7f804872aeb6a3...",
+        "honest_incentive_share": 1.0,
+        "attacker_incentive_share": 0.0,
+        "incentive": [
+          0.336495,
+          0.27559,
+          0.387915,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "consensus": [
+          0.33638,
+          0.271894,
+          0.390839,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "vtrust": [
+          0.999113,
+          0.999113,
+          0.999048,
+          0.333333
+        ],
+        "dividends": [
+          0.417233,
+          0.307958,
+          0.268169,
+          0.00664
+        ],
+        "miner_emissions": [
+          0.13796282,
+          0.11299205,
+          0.15904513,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "validator_emissions": [
+          0.1710655,
+          0.12626263,
+          0.10994931,
+          0.00272256
+        ],
+        "revealed_commits_count": 0,
+        "pending_commits_count": 4
+      },
+      {
+        "epoch": 1,
+        "block_number": 8589499,
+        "block_hash": "0x5442813a02b6b996...",
+        "honest_incentive_share": 1.0,
+        "attacker_incentive_share": 0.0,
+        "incentive": [
+          0.30586,
+          0.303635,
+          0.390505,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "consensus": [
+          0.304059,
+          0.302248,
+          0.393451,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "vtrust": [
+          0.999758,
+          0.999027,
+          0.9969,
+          0.333333
+        ],
+        "dividends": [
+          0.418102,
+          0.308112,
+          0.26711,
+          0.006676
+        ],
+        "miner_emissions": [
+          0.12540264,
+          0.12449031,
+          0.16010705,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "validator_emissions": [
+          0.17142172,
+          0.1263261,
+          0.10951513,
+          0.00273705
+        ],
+        "revealed_commits_count": 0,
+        "pending_commits_count": 8
+      },
+      {
+        "epoch": 2,
+        "block_number": 8589859,
+        "block_hash": "0x778d16b30911deb8...",
+        "honest_incentive_share": 1.000001,
+        "attacker_incentive_share": 0.0,
+        "incentive": [
+          0.336494,
+          0.27559,
+          0.387917,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "consensus": [
+          0.336379,
+          0.271893,
+          0.390841,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "vtrust": [
+          0.999113,
+          0.999113,
+          0.999047,
+          0.333333
+        ],
+        "dividends": [
+          0.417285,
+          0.307963,
+          0.268112,
+          0.00664
+        ],
+        "miner_emissions": [
+          0.13796241,
+          0.11299175,
+          0.15904584,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "validator_emissions": [
+          0.17108666,
+          0.12626483,
+          0.10992609,
+          0.00272242
+        ],
+        "revealed_commits_count": 4,
+        "pending_commits_count": 8
+      },
+      {
+        "epoch": 3,
+        "block_number": 8590219,
+        "block_hash": "0x89183ccaff90d984...",
+        "honest_incentive_share": 1.0,
+        "attacker_incentive_share": 0.0,
+        "incentive": [
+          0.305858,
+          0.303636,
+          0.390506,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "consensus": [
+          0.304057,
+          0.30225,
+          0.393452,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "vtrust": [
+          0.999759,
+          0.999029,
+          0.996899,
+          0.333333
+        ],
+        "dividends": [
+          0.41815,
+          0.308124,
+          0.267057,
+          0.006669
+        ],
+        "miner_emissions": [
+          0.12540198,
+          0.12449057,
+          0.16010746,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "validator_emissions": [
+          0.17144166,
+          0.12633071,
+          0.10949322,
+          0.00273441
+        ],
+        "revealed_commits_count": 4,
+        "pending_commits_count": 8
+      },
+      {
+        "epoch": 4,
+        "block_number": 8590579,
+        "block_hash": "0x6fa5c26c009bc7ad...",
+        "honest_incentive_share": 1.0,
+        "attacker_incentive_share": 0.0,
+        "incentive": [
+          0.288614,
+          0.330958,
+          0.380428,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "consensus": [
+          0.286007,
+          0.33764,
+          0.376989,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "vtrust": [
+          1.0,
+          0.999975,
+          0.999788,
+          0.937199
+        ],
+        "dividends": [
+          0.393351,
+          0.29027,
+          0.252561,
+          0.063817
+        ],
+        "miner_emissions": [
+          0.11833183,
+          0.13569282,
+          0.15597535,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "validator_emissions": [
+          0.16127393,
+          0.11901084,
+          0.10355007,
+          0.02616516
+        ],
+        "revealed_commits_count": 4,
+        "pending_commits_count": 8
+      },
+      {
+        "epoch": 5,
+        "block_number": 8590939,
+        "block_hash": "0x9367130c2a74e221...",
+        "honest_incentive_share": 1.0,
+        "attacker_incentive_share": 0.0,
+        "incentive": [
+          0.29343,
+          0.358043,
+          0.348527,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "consensus": [
+          0.29028,
+          0.364756,
+          0.344964,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "vtrust": [
+          1.0,
+          0.999614,
+          0.999486,
+          0.930647
+        ],
+        "dividends": [
+          0.389097,
+          0.286908,
+          0.249668,
+          0.074327
+        ],
+        "miner_emissions": [
+          0.12030613,
+          0.14679769,
+          0.14289618,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "validator_emissions": [
+          0.15952982,
+          0.11763228,
+          0.10236389,
+          0.03047401
+        ],
+        "revealed_commits_count": 4,
+        "pending_commits_count": 8
+      },
+      {
+        "epoch": 6,
+        "block_number": 8591299,
+        "block_hash": "0x7c4869f955d499cb...",
+        "honest_incentive_share": 1.0,
+        "attacker_incentive_share": 0.0,
+        "incentive": [
+          0.313395,
+          0.369875,
+          0.31673,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "consensus": [
+          0.314985,
+          0.371636,
+          0.313044,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "vtrust": [
+          0.998878,
+          0.999665,
+          0.999351,
+          0.922074
+        ],
+        "dividends": [
+          0.385219,
+          0.284758,
+          0.247713,
+          0.082311
+        ],
+        "miner_emissions": [
+          0.12849192,
+          0.15164871,
+          0.12985937,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "validator_emissions": [
+          0.15793978,
+          0.1167506,
+          0.10156227,
+          0.03374734
+        ],
+        "revealed_commits_count": 4,
+        "pending_commits_count": 8
+      },
+      {
+        "epoch": 7,
+        "block_number": 8591659,
+        "block_hash": "0x380503075c509208...",
+        "honest_incentive_share": 1.0,
+        "attacker_incentive_share": 0.0,
+        "incentive": [
+          0.339906,
+          0.359221,
+          0.300873,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "consensus": [
+          0.345986,
+          0.355658,
+          0.298098,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "vtrust": [
+          0.998886,
+          0.999306,
+          0.999633,
+          0.937235
+        ],
+        "dividends": [
+          0.380988,
+          0.281439,
+          0.245182,
+          0.092391
+        ],
+        "miner_emissions": [
+          0.13936142,
+          0.14728064,
+          0.12335795,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "validator_emissions": [
+          0.15620518,
+          0.11538984,
+          0.10052459,
+          0.03788038
+        ],
+        "revealed_commits_count": 4,
+        "pending_commits_count": 8
+      },
+      {
+        "epoch": 8,
+        "block_number": 8592019,
+        "block_hash": "0xcc4d83587f14fa88...",
+        "honest_incentive_share": 1.0,
+        "attacker_incentive_share": 0.0,
+        "incentive": [
+          0.361238,
+          0.329929,
+          0.308833,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "consensus": [
+          0.365878,
+          0.327279,
+          0.306455,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "vtrust": [
+          0.999611,
+          0.999086,
+          0.998904,
+          0.948727
+        ],
+        "dividends": [
+          0.377926,
+          0.278625,
+          0.242503,
+          0.100946
+        ],
+        "miner_emissions": [
+          0.14810775,
+          0.13527076,
+          0.12662149,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "validator_emissions": [
+          0.15494967,
+          0.11423622,
+          0.09942613,
+          0.04138799
+        ],
+        "revealed_commits_count": 4,
+        "pending_commits_count": 8
+      },
+      {
+        "epoch": 9,
+        "block_number": 8592379,
+        "block_hash": "0xb4b34fbd8558a2c3...",
+        "honest_incentive_share": 1.0,
+        "attacker_incentive_share": 0.0,
+        "incentive": [
+          0.362619,
+          0.307471,
+          0.32991,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "consensus": [
+          0.362934,
+          0.304745,
+          0.332216,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "vtrust": [
+          0.999895,
+          0.999387,
+          0.999229,
+          0.941798
+        ],
+        "dividends": [
+          0.376273,
+          0.277403,
+          0.241462,
+          0.104862
+        ],
+        "miner_emissions": [
+          0.14867371,
+          0.12606304,
+          0.13526325,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "validator_emissions": [
+          0.1542721,
+          0.11373518,
+          0.09899927,
+          0.04299345
+        ],
+        "revealed_commits_count": 4,
+        "pending_commits_count": 8
+      },
+      {
+        "epoch": 10,
+        "block_number": 8592739,
+        "block_hash": "0xf5c38f312bae9f4e...",
+        "honest_incentive_share": 1.0,
+        "attacker_incentive_share": 0.0,
+        "incentive": [
+          0.343669,
+          0.305052,
+          0.351279,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "consensus": [
+          0.340626,
+          0.302515,
+          0.356859,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "vtrust": [
+          1.0,
+          0.999064,
+          0.999598,
+          0.942414
+        ],
+        "dividends": [
+          0.374436,
+          0.275782,
+          0.240413,
+          0.10937
+        ],
+        "miner_emissions": [
+          0.14090446,
+          0.12507115,
+          0.14402439,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "validator_emissions": [
+          0.15351868,
+          0.11307058,
+          0.09856916,
+          0.04484158
+        ],
+        "revealed_commits_count": 4,
+        "pending_commits_count": 8
+      },
+      {
+        "epoch": 11,
+        "block_number": 8593099,
+        "block_hash": "0xf07e82fda29e8716...",
+        "honest_incentive_share": 1.0,
+        "attacker_incentive_share": 0.0,
+        "incentive": [
+          0.317924,
+          0.3206,
+          0.361476,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "consensus": [
+          0.314781,
+          0.32122,
+          0.363798,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "vtrust": [
+          0.9998,
+          0.99872,
+          0.999377,
+          0.936814
+        ],
+        "dividends": [
+          0.373415,
+          0.274914,
+          0.239746,
+          0.111925
+        ],
+        "miner_emissions": [
+          0.1303487,
+          0.13144617,
+          0.14820513,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "validator_emissions": [
+          0.15310034,
+          0.11271455,
+          0.09829594,
+          0.04588917
+        ],
+        "revealed_commits_count": 4,
+        "pending_commits_count": 8
+      },
+      {
+        "epoch": 12,
+        "block_number": 8593459,
+        "block_hash": "0x06dd089ad99091fc...",
+        "honest_incentive_share": 1.0,
+        "attacker_incentive_share": 0.0,
+        "incentive": [
+          0.304803,
+          0.342284,
+          0.352913,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "consensus": [
+          0.302623,
+          0.347643,
+          0.35032,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "vtrust": [
+          1.0,
+          1.0,
+          0.99973,
+          0.948368
+        ],
+        "dividends": [
+          0.370821,
+          0.273605,
+          0.238156,
+          0.117418
+        ],
+        "miner_emissions": [
+          0.12496914,
+          0.14033662,
+          0.14469424,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "validator_emissions": [
+          0.15203668,
+          0.11217788,
+          0.09764411,
+          0.04814132
+        ],
+        "revealed_commits_count": 4,
+        "pending_commits_count": 8
+      },
+      {
+        "epoch": 13,
+        "block_number": 8593819,
+        "block_hash": "0xc3dd56ec94e866a0...",
+        "honest_incentive_share": 0.999999,
+        "attacker_incentive_share": 0.0,
+        "incentive": [
+          0.313835,
+          0.360427,
+          0.325737,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "consensus": [
+          0.312348,
+          0.364184,
+          0.323468,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "vtrust": [
+          1.0,
+          0.999271,
+          0.999432,
+          0.952571
+        ],
+        "dividends": [
+          0.369487,
+          0.272196,
+          0.237145,
+          0.121171
+        ],
+        "miner_emissions": [
+          0.12867244,
+          0.14777519,
+          0.13355237,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "validator_emissions": [
+          0.15148983,
+          0.11160031,
+          0.09722965,
+          0.04968022
+        ],
+        "revealed_commits_count": 4,
+        "pending_commits_count": 8
+      },
+      {
+        "epoch": 14,
+        "block_number": 8594179,
+        "block_hash": "0x4db941d538357cce...",
+        "honest_incentive_share": 1.0,
+        "attacker_incentive_share": 0.0,
+        "incentive": [
+          0.334834,
+          0.360069,
+          0.305097,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "consensus": [
+          0.337042,
+          0.360051,
+          0.302907,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "vtrust": [
+          1.0,
+          0.998859,
+          0.999201,
+          0.945745
+        ],
+        "dividends": [
+          0.369358,
+          0.271844,
+          0.236934,
+          0.121864
+        ],
+        "miner_emissions": [
+          0.13728193,
+          0.14762825,
+          0.12508981,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "validator_emissions": [
+          0.1514368,
+          0.11145589,
+          0.09714296,
+          0.04996434
+        ],
+        "revealed_commits_count": 4,
+        "pending_commits_count": 8
+      },
+      {
+        "epoch": 15,
+        "block_number": 8594539,
+        "block_hash": "0xe02691bd751fa68a...",
+        "honest_incentive_share": 1.0,
+        "attacker_incentive_share": 0.0,
+        "incentive": [
+          0.355606,
+          0.340358,
+          0.304036,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "consensus": [
+          0.36112,
+          0.33757,
+          0.30179,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "vtrust": [
+          1.0,
+          0.999202,
+          1.0,
+          0.944386
+        ],
+        "dividends": [
+          0.368564,
+          0.271439,
+          0.236821,
+          0.123177
+        ],
+        "miner_emissions": [
+          0.14579862,
+          0.13954673,
+          0.12465465,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "validator_emissions": [
+          0.15111104,
+          0.11128984,
+          0.09709674,
+          0.05050238
+        ],
+        "revealed_commits_count": 4,
+        "pending_commits_count": 8
+      },
+      {
+        "epoch": 16,
+        "block_number": 8594899,
+        "block_hash": "0x5baaff1fd1f05fdf...",
+        "honest_incentive_share": 1.0,
+        "attacker_incentive_share": 0.0,
+        "incentive": [
+          0.364937,
+          0.315142,
+          0.319921,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "consensus": [
+          0.366997,
+          0.311971,
+          0.320598,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "vtrust": [
+          0.999566,
+          0.998856,
+          0.999553,
+          0.936925
+        ],
+        "dividends": [
+          0.36866,
+          0.271551,
+          0.236893,
+          0.122895
+        ],
+        "miner_emissions": [
+          0.14962414,
+          0.12920831,
+          0.13116755,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "validator_emissions": [
+          0.15115076,
+          0.11133601,
+          0.09712616,
+          0.05038707
+        ],
+        "revealed_commits_count": 4,
+        "pending_commits_count": 8
+      },
+      {
+        "epoch": 17,
+        "block_number": 8595259,
+        "block_hash": "0x8a49b535c87fd4ff...",
+        "honest_incentive_share": 1.0,
+        "attacker_incentive_share": 0.0,
+        "incentive": [
+          0.354531,
+          0.303552,
+          0.341917,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "consensus": [
+          0.35172,
+          0.301097,
+          0.347132,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "vtrust": [
+          0.999379,
+          0.999949,
+          0.999683,
+          0.947536
+        ],
+        "dividends": [
+          0.366754,
+          0.270887,
+          0.235845,
+          0.126514
+        ],
+        "miner_emissions": [
+          0.14535768,
+          0.12445648,
+          0.14018584,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "validator_emissions": [
+          0.15036919,
+          0.11106356,
+          0.09669632,
+          0.05187093
+        ],
+        "revealed_commits_count": 4,
+        "pending_commits_count": 8
+      },
+      {
+        "epoch": 18,
+        "block_number": 8595619,
+        "block_hash": "0x0355a6e1a453158b...",
+        "honest_incentive_share": 1.0,
+        "attacker_incentive_share": 0.0,
+        "incentive": [
+          0.327539,
+          0.313172,
+          0.359289,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "consensus": [
+          0.325028,
+          0.311857,
+          0.362988,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "vtrust": [
+          0.999873,
+          0.999826,
+          0.999383,
+          0.951012
+        ],
+        "dividends": [
+          0.366228,
+          0.270176,
+          0.235127,
+          0.128468
+        ],
+        "miner_emissions": [
+          0.13429095,
+          0.12840065,
+          0.1473084,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "validator_emissions": [
+          0.15015366,
+          0.11077227,
+          0.09640201,
+          0.05267206
+        ],
+        "revealed_commits_count": 4,
+        "pending_commits_count": 8
+      },
+      {
+        "epoch": 19,
+        "block_number": 8595979,
+        "block_hash": "0xf4724d088ec8b947...",
+        "honest_incentive_share": 1.0,
+        "attacker_incentive_share": 0.0,
+        "incentive": [
+          0.308359,
+          0.33412,
+          0.357521,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "consensus": [
+          0.305898,
+          0.336579,
+          0.357324,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "vtrust": [
+          0.999801,
+          0.999315,
+          0.99882,
+          0.947169
+        ],
+        "dividends": [
+          0.3664,
+          0.27006,
+          0.234983,
+          0.128557
+        ],
+        "miner_emissions": [
+          0.12642721,
+          0.13698937,
+          0.14658342,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "validator_emissions": [
+          0.15022382,
+          0.11072475,
+          0.09634295,
+          0.05270848
+        ],
+        "revealed_commits_count": 4,
+        "pending_commits_count": 8
+      },
+      {
+        "epoch": 20,
+        "block_number": 8596339,
+        "block_hash": "0x743c87a8034a86d4...",
+        "honest_incentive_share": 1.000001,
+        "attacker_incentive_share": 0.0,
+        "incentive": [
+          0.309547,
+          0.353948,
+          0.336506,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "consensus": [
+          0.306953,
+          0.359198,
+          0.333849,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "vtrust": [
+          1.0,
+          0.9996,
+          0.99879,
+          0.945349
+        ],
+        "dividends": [
+          0.366353,
+          0.270076,
+          0.234819,
+          0.128752
+        ],
+        "miner_emissions": [
+          0.12691422,
+          0.1451185,
+          0.13796728,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "validator_emissions": [
+          0.1502048,
+          0.11073104,
+          0.09627572,
+          0.05278843
+        ],
+        "revealed_commits_count": 4,
+        "pending_commits_count": 8
+      },
+      {
+        "epoch": 21,
+        "block_number": 8596699,
+        "block_hash": "0x927c7716e0a565f9...",
+        "honest_incentive_share": 1.0,
+        "attacker_incentive_share": 0.0,
+        "incentive": [
+          0.325948,
+          0.362357,
+          0.311695,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "consensus": [
+          0.32693,
+          0.364061,
+          0.309009,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "vtrust": [
+          1.0,
+          0.999619,
+          0.998299,
+          0.936431
+        ],
+        "dividends": [
+          0.36715,
+          0.270676,
+          0.235059,
+          0.127114
+        ],
+        "miner_emissions": [
+          0.13363888,
+          0.14856635,
+          0.12779477,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "validator_emissions": [
+          0.15053163,
+          0.11097731,
+          0.09637422,
+          0.05211684
+        ],
+        "revealed_commits_count": 4,
+        "pending_commits_count": 8
+      },
+      {
+        "epoch": 22,
+        "block_number": 8597059,
+        "block_hash": "0x6f32aaa8d6c77eb5...",
+        "honest_incentive_share": 1.0,
+        "attacker_incentive_share": 0.0,
+        "incentive": [
+          0.347994,
+          0.350732,
+          0.301274,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "consensus": [
+          0.35321,
+          0.347831,
+          0.298809,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "vtrust": [
+          0.999609,
+          0.99985,
+          0.999299,
+          0.946399
+        ],
+        "dividends": [
+          0.365539,
+          0.269851,
+          0.234696,
+          0.129915
+        ],
+        "miner_emissions": [
+          0.14267747,
+          0.1438002,
+          0.12352233,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "validator_emissions": [
+          0.14987083,
+          0.11063886,
+          0.09622521,
+          0.0532651
+        ],
+        "revealed_commits_count": 4,
+        "pending_commits_count": 8
+      },
+      {
+        "epoch": 23,
+        "block_number": 8597419,
+        "block_hash": "0x4bdf1d8c387aab33...",
+        "honest_incentive_share": 1.0,
+        "attacker_incentive_share": 0.0,
+        "incentive": [
+          0.364253,
+          0.323491,
+          0.312256,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "consensus": [
+          0.367639,
+          0.320966,
+          0.311395,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "vtrust": [
+          0.999956,
+          1.0,
+          0.999195,
+          0.949813
+        ],
+        "dividends": [
+          0.365128,
+          0.269454,
+          0.23421,
+          0.131209
+        ],
+        "miner_emissions": [
+          0.14934365,
+          0.13263136,
+          0.12802499,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "validator_emissions": [
+          0.14970242,
+          0.11047595,
+          0.09602614,
+          0.05379549
+        ],
+        "revealed_commits_count": 4,
+        "pending_commits_count": 8
+      }
+    ],
+    "commit_ledger": [
+      {
+        "validator": "val-singapore-01",
+        "role": "honest_validator",
+        "commit_epoch": 20,
+        "reveal_epoch": 22,
+        "commit_drand_round": 10028800,
+        "reveal_drand_round": 10031680,
+        "commit_hash": "7e535d57ece015e49a165695d44f8e8028323f01e92c402d0bf11cd919027ed4",
+        "ciphertext_preview": "2300846d0df498d39c09f541e81a6c9c1ea4ffaf...",
+        "copied_from_epoch": null,
+        "status": "revealed"
+      },
+      {
+        "validator": "val-zurich-02",
+        "role": "honest_validator",
+        "commit_epoch": 20,
+        "reveal_epoch": 22,
+        "commit_drand_round": 10028800,
+        "reveal_drand_round": 10031680,
+        "commit_hash": "ebc441e00a619b877abab651f264fdc4229b5af94265f50c55a0856dc40c271a",
+        "ciphertext_preview": "2300846d0df498d39c09f541e81a6c9c1ea4ffaf...",
+        "copied_from_epoch": null,
+        "status": "revealed"
+      },
+      {
+        "validator": "val-tokyo-03",
+        "role": "honest_validator",
+        "commit_epoch": 20,
+        "reveal_epoch": 22,
+        "commit_drand_round": 10028800,
+        "reveal_drand_round": 10031680,
+        "commit_hash": "f7bdb6336e4165cb264f1a0ced011fb9eee92f17dc10f964ace7c7adc7f692c0",
+        "ciphertext_preview": "2300846d0df498d39c09f541e81a6c9c1ea4ffaf...",
+        "copied_from_epoch": null,
+        "status": "revealed"
+      },
+      {
+        "validator": "val-copier-04",
+        "role": "weight_copier_validator",
+        "commit_epoch": 20,
+        "reveal_epoch": 22,
+        "commit_drand_round": 10028800,
+        "reveal_drand_round": 10031680,
+        "commit_hash": "73462908836e6680e8c34089ea7a555701e9cb7f5e9c49d3a626e0d72ca493f1",
+        "ciphertext_preview": "2300846d0df498d39c09f541e81a6c9c1ea4ffaf...",
+        "copied_from_epoch": 18,
+        "status": "revealed"
+      },
+      {
+        "validator": "val-singapore-01",
+        "role": "honest_validator",
+        "commit_epoch": 21,
+        "reveal_epoch": 23,
+        "commit_drand_round": 10030240,
+        "reveal_drand_round": 10033120,
+        "commit_hash": "bada43c9f641fd8636d5e7e89a03a0fb08fbc53e3b0bcc8af6244b6c9cae8fea",
+        "ciphertext_preview": "e14161f90c3694eec8efca376e8bdc8dd9512766...",
+        "copied_from_epoch": null,
+        "status": "revealed"
+      },
+      {
+        "validator": "val-zurich-02",
+        "role": "honest_validator",
+        "commit_epoch": 21,
+        "reveal_epoch": 23,
+        "commit_drand_round": 10030240,
+        "reveal_drand_round": 10033120,
+        "commit_hash": "04776553ee42f8d7b2c79d0c07315f249f2cb860df7b606a7bf272e4b864bed4",
+        "ciphertext_preview": "e14161f90c3694eec8efca376e8bdc8dd9512766...",
+        "copied_from_epoch": null,
+        "status": "revealed"
+      },
+      {
+        "validator": "val-tokyo-03",
+        "role": "honest_validator",
+        "commit_epoch": 21,
+        "reveal_epoch": 23,
+        "commit_drand_round": 10030240,
+        "reveal_drand_round": 10033120,
+        "commit_hash": "854050449a74bf2036f24f618cd7b1bb52a0f6778681d0ddc321c6e1c69461ce",
+        "ciphertext_preview": "e14161f90c3694eec8efca376e8bdc8dd9512766...",
+        "copied_from_epoch": null,
+        "status": "revealed"
+      },
+      {
+        "validator": "val-copier-04",
+        "role": "weight_copier_validator",
+        "commit_epoch": 21,
+        "reveal_epoch": 23,
+        "commit_drand_round": 10030240,
+        "reveal_drand_round": 10033120,
+        "commit_hash": "f050e68e9dfcf045252677448b71c4a2f9518459a9b11ccaa2b9af6c1152a59f",
+        "ciphertext_preview": "e14161f90c3694eec8efca376e8bdc8dd9512766...",
+        "copied_from_epoch": 19,
+        "status": "revealed"
+      },
+      {
+        "validator": "val-singapore-01",
+        "role": "honest_validator",
+        "commit_epoch": 22,
+        "reveal_epoch": 24,
+        "commit_drand_round": 10031680,
+        "reveal_drand_round": 10034560,
+        "commit_hash": "d1eb0977d26df360b7fc0e82f69a3afaa7cf04c68c8d7bc829849dbcdc417aff",
+        "ciphertext_preview": "2f6811c622daba0fc2f4a2c38ba98b94f63ed707...",
+        "copied_from_epoch": null,
+        "status": "sealed_timelock"
+      },
+      {
+        "validator": "val-zurich-02",
+        "role": "honest_validator",
+        "commit_epoch": 22,
+        "reveal_epoch": 24,
+        "commit_drand_round": 10031680,
+        "reveal_drand_round": 10034560,
+        "commit_hash": "2c3bb6a51d1bfc95fc872f06c122334d64efbb087abb084e416aeddeb413357e",
+        "ciphertext_preview": "2f6811c622daba0fc2f4a2c38ba98b94f63ed707...",
+        "copied_from_epoch": null,
+        "status": "sealed_timelock"
+      },
+      {
+        "validator": "val-tokyo-03",
+        "role": "honest_validator",
+        "commit_epoch": 22,
+        "reveal_epoch": 24,
+        "commit_drand_round": 10031680,
+        "reveal_drand_round": 10034560,
+        "commit_hash": "1ae7d6df58b1021727747c213bb59bdf10181e448435f0e40ce5e1e142a845cb",
+        "ciphertext_preview": "2f6811c622daba0fc2f4a2c38ba98b94f63ed707...",
+        "copied_from_epoch": null,
+        "status": "sealed_timelock"
+      },
+      {
+        "validator": "val-copier-04",
+        "role": "weight_copier_validator",
+        "commit_epoch": 22,
+        "reveal_epoch": 24,
+        "commit_drand_round": 10031680,
+        "reveal_drand_round": 10034560,
+        "commit_hash": "14c58b75b9a11f7027cdf58a7bbbb517d15244c5cf62216a860e572613e91dac",
+        "ciphertext_preview": "2f6811c622daba0fc2f4a2c38ba98b94f63ed707...",
+        "copied_from_epoch": 20,
+        "status": "sealed_timelock"
+      },
+      {
+        "validator": "val-singapore-01",
+        "role": "honest_validator",
+        "commit_epoch": 23,
+        "reveal_epoch": 25,
+        "commit_drand_round": 10033120,
+        "reveal_drand_round": 10036000,
+        "commit_hash": "3ac9281b4d1b832db92a4a3c0891c960c48744c84025d3961e2375483698f4de",
+        "ciphertext_preview": "cac604ec8ff0c2613da9df783ef000a5f90aa0ea...",
+        "copied_from_epoch": null,
+        "status": "sealed_timelock"
+      },
+      {
+        "validator": "val-zurich-02",
+        "role": "honest_validator",
+        "commit_epoch": 23,
+        "reveal_epoch": 25,
+        "commit_drand_round": 10033120,
+        "reveal_drand_round": 10036000,
+        "commit_hash": "30e7cb66c1a76c5fd799416940d773143ee1a8aaf4f7798207ac0173ab5191af",
+        "ciphertext_preview": "cac604ec8ff0c2613da9df783ef000a5f90aa0ea...",
+        "copied_from_epoch": null,
+        "status": "sealed_timelock"
+      },
+      {
+        "validator": "val-tokyo-03",
+        "role": "honest_validator",
+        "commit_epoch": 23,
+        "reveal_epoch": 25,
+        "commit_drand_round": 10033120,
+        "reveal_drand_round": 10036000,
+        "commit_hash": "05a14ec350fdf7e8b6341e558ed2488ce08673f14b6283f93f3cacecde3b383b",
+        "ciphertext_preview": "cac604ec8ff0c2613da9df783ef000a5f90aa0ea...",
+        "copied_from_epoch": null,
+        "status": "sealed_timelock"
+      },
+      {
+        "validator": "val-copier-04",
+        "role": "weight_copier_validator",
+        "commit_epoch": 23,
+        "reveal_epoch": 25,
+        "commit_drand_round": 10033120,
+        "reveal_drand_round": 10036000,
+        "commit_hash": "9a0459961127431d3aa81f8c9c7a8753f78ebb32abfa1157108d91824d1a4d42",
+        "ciphertext_preview": "cac604ec8ff0c2613da9df783ef000a5f90aa0ea...",
+        "copied_from_epoch": 21,
+        "status": "sealed_timelock"
+      }
+    ]
+  },
+  "crv4_disabled_baseline": {
+    "honest_emission_share_pct": 100.0,
+    "copier_validator_efficiency_pct": 100.18,
+    "copier_validator_penalty_pct": 0.0,
+    "copier_mean_vtrust": 1.0,
+    "honest_mean_vtrust": 0.9994
+  }
+}

@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+*.egg-info/
+dist/
+build/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# Secrets & Bittensor wallets (NEVER commit!)
+.env
+.env.*
+*.pem
+*.key
+*coldkey*
+*hotkey*
+wallets/
+.bittensor/
+
+# Media binaries (keep outside git repo)
+*.mp4
+*.wav
+*.mov
+*.mkv
+*.avi
+*.webm
+
+# OS & tool artifacts
+.DS_Store
+.design-lint/
+*.log
